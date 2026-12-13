@@ -1,0 +1,515 @@
+/* ==========================================================================
+   1. PALETTE & TOKENS (Extracted from provided swatch)
+   ========================================================================== */
+:root {
+  --petrol-deep: #216271;     /* Primary Ink / High-contrast focus */
+  --cerulean-muted: #3c8fa4;  /* Secondary Accent / Interactive hover */
+  --sage-lichen: #9eac85;     /* Subtle organic accent */
+  --stone-warm: #bfbca8;      /* Hairline rules & muted metadata */
+  --alabaster-raw: #e5e2dd;   /* Gallery wall background */
+
+  --ink-primary: #173d47;     /* Deepened petrol for crisp body legibility */
+  --rule-hairline: rgba(33, 98, 113, 0.22);
+
+  --font-display: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif;
+  --font-cjk: 'Noto Serif TC', 'Cormorant Garamond', serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --gutter: clamp(1.5rem, 6vw, 6rem);
+  --section-space: clamp(6rem, 16vh, 13rem);
+  --ease-gallery: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   2. RESET & BASE CANVAS
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--alabaster-raw);
+  color: var(--ink-primary);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-display);
+  line-height: 1.6;
+  overflow-x: hidden;
+  padding: 0 var(--gutter);
+}
+
+::selection {
+  background-color: var(--petrol-deep);
+  color: var(--alabaster-raw);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s var(--ease-gallery);
+}
+
+a:hover {
+  color: var(--cerulean-muted);
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--petrol-deep);
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   3. HEADER / NAVIGATION
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.75rem 0;
+  background-color: rgba(229, 226, 221, 0.88);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule-hairline);
+}
+
+.monogram {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--petrol-deep);
+}
+
+.site-nav {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.75rem);
+}
+
+.site-nav a {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.site-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 1px;
+  background-color: var(--cerulean-muted);
+  transition: width 0.35s var(--ease-gallery);
+}
+
+.site-nav a:hover::after {
+  width: 100%;
+}
+
+/* ==========================================================================
+   4. HERO & EPIGRAPH
+   ========================================================================== */
+.hero {
+  min-height: calc(100svh - 5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.5rem 0 4rem;
+  border-bottom: 1px solid var(--rule-hairline);
+}
+
+.hero-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hero-centerpiece {
+  margin: auto 0;
+  padding: clamp(3rem, 8vh, 6rem) 0;
+  max-width: 68rem;
+}
+
+.epigraph {
+  font-family: var(--font-cjk);
+  font-size: clamp(2rem, 4.8vw, 4.25rem);
+  font-weight: 300;
+  line-height: 1.55;
+  letter-spacing: 0.06em;
+  color: var(--petrol-deep);
+}
+
+.epigraph-line {
+  display: block;
+}
+
+.epigraph-line:nth-child(2) {
+  padding-left: clamp(0rem, 6vw, 5.5rem);
+  margin-top: 0.35em;
+}
+
+.epigraph em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--cerulean-muted);
+  position: relative;
+}
+
+.hero-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule-hairline);
+}
+
+.artist-name {
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--petrol-deep);
+}
+
+.discipline-tag {
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--petrol-deep);
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   5. GALLERY SECTIONS (SHARED LAYOUT)
+   ========================================================================== */
+.gallery-section {
+  padding: var(--section-space) 0;
+  border-bottom: 1px solid var(--rule-hairline);
+}
+
+.section-marker {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-bottom: clamp(3rem, 6vh, 5rem);
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--petrol-deep);
+}
+
+/* ==========================================================================
+   6. PROFILE SECTION
+   ========================================================================== */
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: clamp(3rem, 8vw, 8rem);
+  align-items: start;
+}
+
+.lead-text {
+  font-size: clamp(1.45rem, 2.3vw, 2rem);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--petrol-deep);
+  margin-bottom: 2rem;
+}
+
+.body-text {
+  font-size: 1.2rem;
+  line-height: 1.75;
+  max-width: 54ch;
+  color: var(--ink-primary);
+}
+
+.profile-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding-left: 2rem;
+  border-left: 1px solid var(--stone-warm);
+}
+
+.spec-block h3 {
+  margin-bottom: 0.85rem;
+}
+
+.spec-block ul {
+  list-style: none;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+/* ==========================================================================
+   7. SELECTED WORKS (INTERACTIVE CATALOG INDEX)
+   ========================================================================== */
+.catalog-list {
+  border-top: 1px solid var(--rule-hairline);
+}
+
+.catalog-item {
+  border-bottom: 1px solid var(--rule-hairline);
+}
+
+.catalog-trigger {
+  width: 100%;
+  background: none;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: 2rem 0;
+  display: grid;
+  grid-template-columns: 6rem 2fr 1.2fr 5rem 2rem;
+  align-items: baseline;
+  gap: 1rem;
+  transition: padding-left 0.4s var(--ease-gallery), color 0.3s ease;
+}
+
+.catalog-trigger:hover {
+  padding-left: 0.75rem;
+  color: var(--cerulean-muted);
+}
+
+.item-title {
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 400;
+  color: var(--petrol-deep);
+  transition: color 0.3s ease;
+}
+
+.catalog-trigger:hover .item-title {
+  color: var(--cerulean-muted);
+}
+
+.item-medium {
+  font-size: 1.1rem;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+.item-toggle {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  text-align: right;
+  transition: transform 0.35s var(--ease-gallery);
+}
+
+.catalog-trigger[aria-expanded="true"] .item-toggle {
+  transform: rotate(45deg);
+  color: var(--cerulean-muted);
+}
+
+/* Expandable Plate Drawer */
+.catalog-drawer {
+  padding-bottom: 3rem;
+}
+
+.drawer-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  padding-top: 1rem;
+  padding-left: 6rem;
+  align-items: start;
+}
+
+.drawer-visual {
+  aspect-ratio: 16 / 10;
+  background-color: var(--swatch, var(--stone-warm));
+  display: flex;
+  align-items: flex-end;
+  padding: 1.25rem;
+  border: 1px solid var(--rule-hairline);
+}
+
+.drawer-visual .mono-label {
+  color: var(--alabaster-raw);
+  opacity: 0.9;
+}
+
+.drawer-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.drawer-details p {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  margin-bottom: 1.75rem;
+  max-width: 46ch;
+}
+
+.drawer-links {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.drawer-links a {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--petrol-deep);
+}
+
+/* ==========================================================================
+   8. NOTES / INDEX
+   ========================================================================== */
+.notes-list {
+  list-style: none;
+  max-width: 58rem;
+}
+
+.notes-list li {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--rule-hairline);
+}
+
+.note-entry {
+  font-size: 1.25rem;
+  color: var(--petrol-deep);
+}
+
+/* ==========================================================================
+   9. FOOTER & COLOPHON
+   ========================================================================== */
+.site-footer {
+  padding: clamp(5rem, 12vh, 9rem) 0 3rem;
+}
+
+.footer-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  padding-bottom: 4rem;
+  border-bottom: 1px solid var(--rule-hairline);
+}
+
+.email-link {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: clamp(1.75rem, 3.5vw, 3rem);
+  font-weight: 400;
+  color: var(--petrol-deep);
+}
+
+.social-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.social-links a {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.colophon {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1.75rem;
+}
+
+/* ==========================================================================
+   10. SCROLL REVEAL STATE
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s var(--ease-gallery), transform 0.9s var(--ease-gallery);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   11. RESPONSIVE ADJUSTMENTS (TABLET & PHONE)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-specs {
+    padding-left: 0;
+    padding-top: 2rem;
+    border-left: none;
+    border-top: 1px solid var(--stone-warm);
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 3rem;
+  }
+
+  .catalog-trigger {
+    grid-template-columns: 4.5rem 1fr auto;
+  }
+
+  .item-medium,
+  .item-year {
+    display: none;
+  }
+
+  .drawer-inner {
+    grid-template-columns: 1fr;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-nav {
+    gap: 0.85rem;
+  }
+
+  .site-nav a {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+  }
+
+  .epigraph-line:nth-child(2) {
+    padding-left: 0;
+  }
+
+  .notes-list li {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+}

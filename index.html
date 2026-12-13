@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>John Doe — Selected Works</title>
+  <meta name="description" content="Archive and selected works of John Doe." />
+
+  <!-- Editorial Serif & Monospace Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@300;400&family=Noto+Serif+TC:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Minimalist Top Navigation -->
+  <header class="site-header">
+    <a href="#top" class="monogram" aria-label="Home">J.D.</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#profile">01 / Profile</a>
+      <a href="#works">02 / Index</a>
+      <a href="#notes">03 / Notes</a>
+      <a href="#contact">04 / Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero / Exhibition Title & Epigraph -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-meta">
+        <span class="mono-label">ARCHIVE EDITION — 2026</span>
+        <span class="mono-label" id="local-time">00:00:00</span>
+      </div>
+
+      <div class="hero-centerpiece">
+        <blockquote class="epigraph" lang="zh-Hant">
+          <span class="epigraph-line">那麼，在今生，</span>
+          <span class="epigraph-line">什麼才能證明<em>「我」</em>的存在呢？</span>
+        </blockquote>
+      </div>
+
+      <div class="hero-footer">
+        <h1 class="artist-name">John Doe</h1>
+        <p class="discipline-tag">Discipline / Medium / Location</p>
+      </div>
+    </section>
+
+    <!-- Section 01: Profile -->
+    <section id="profile" class="gallery-section">
+      <div class="section-marker">
+        <span class="mono-label">01</span>
+        <h2 class="section-title">Profile</h2>
+      </div>
+
+      <div class="profile-grid">
+        <div class="profile-statement">
+          <p class="lead-text">
+            John Doe is a practitioner working across [Medium One] and [Medium Two].
+            This space serves as an ongoing index of completed works, structural studies,
+            and field experiments.
+          </p>
+          <p class="body-text">
+            Replace this paragraph with a concise, factual statement about your background,
+            current focus, or institutional affiliations. Keep it direct—let the catalog
+            below carry the weight.
+          </p>
+        </div>
+
+        <aside class="profile-specs">
+          <div class="spec-block">
+            <h3 class="mono-label">FOCUS</h3>
+            <ul>
+              <li>System Architecture</li>
+              <li>Interactive Objects</li>
+              <li>Spatial Computing</li>
+            </ul>
+          </div>
+
+          <div class="spec-block">
+            <h3 class="mono-label">AFFILIATIONS</h3>
+            <ul>
+              <li>Studio / Institution, 2024—Present</li>
+              <li>Previous Entity, 2022—2024</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 02: Selected Works (Catalog Index) -->
+    <section id="works" class="gallery-section">
+      <div class="section-marker">
+        <span class="mono-label">02</span>
+        <h2 class="section-title">Selected Works</h2>
+      </div>
+
+      <div class="catalog-list">
+        <!-- Project 1 -->
+        <article class="catalog-item">
+          <button class="catalog-trigger" aria-expanded="false">
+            <span class="item-index mono-label">No. 01</span>
+            <h3 class="item-title">Project One</h3>
+            <span class="item-medium">Medium / Role</span>
+            <span class="item-year mono-label">2026</span>
+            <span class="item-toggle" aria-hidden="true">+</span>
+          </button>
+
+          <div class="catalog-drawer" hidden>
+            <div class="drawer-inner">
+              <div class="drawer-visual" style="--swatch: var(--petrol-deep);">
+                <!-- Replace this placeholder div with an <img> tag when ready -->
+                <span class="mono-label">PLATE I — [16:10 ASPECT]</span>
+              </div>
+              <div class="drawer-details">
+                <p>
+                  Objective description of Project One. State what it is, the constraints
+                  involved, and the materials or technologies used to execute it.
+                </p>
+                <div class="drawer-links">
+                  <a href="#" target="_blank" rel="noopener">View Artifact ↗</a>
+                  <a href="#" target="_blank" rel="noopener">Source / Documentation ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="catalog-item">
+          <button class="catalog-trigger" aria-expanded="false">
+            <span class="item-index mono-label">No. 02</span>
+            <h3 class="item-title">Project Two</h3>
+            <span class="item-medium">Medium / Role</span>
+            <span class="item-year mono-label">2025</span>
+            <span class="item-toggle" aria-hidden="true">+</span>
+          </button>
+
+          <div class="catalog-drawer" hidden>
+            <div class="drawer-inner">
+              <div class="drawer-visual" style="--swatch: var(--cerulean-muted);">
+                <span class="mono-label">PLATE II — [16:10 ASPECT]</span>
+              </div>
+              <div class="drawer-details">
+                <p>
+                  Objective description of Project Two. Focus on mechanics, form, and context
+                  rather than promotional superlatives.
+                </p>
+                <div class="drawer-links">
+                  <a href="#" target="_blank" rel="noopener">View Artifact ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="catalog-item">
+          <button class="catalog-trigger" aria-expanded="false">
+            <span class="item-index mono-label">No. 03</span>
+            <h3 class="item-title">Project Three</h3>
+            <span class="item-medium">Medium / Role</span>
+            <span class="item-year mono-label">2025</span>
+            <span class="item-toggle" aria-hidden="true">+</span>
+          </button>
+
+          <div class="catalog-drawer" hidden>
+            <div class="drawer-inner">
+              <div class="drawer-visual" style="--swatch: var(--sage-lichen);">
+                <span class="mono-label">PLATE III — [16:10 ASPECT]</span>
+              </div>
+              <div class="drawer-details">
+                <p>
+                  Objective description of Project Three. Outline the core thesis and outcome
+                  in two or three clear sentences.
+                </p>
+                <div class="drawer-links">
+                  <a href="#" target="_blank" rel="noopener">View Artifact ↗</a>
+                  <a href="#" target="_blank" rel="noopener">Repository ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="catalog-item">
+          <button class="catalog-trigger" aria-expanded="false">
+            <span class="item-index mono-label">No. 04</span>
+            <h3 class="item-title">Project Four</h3>
+            <span class="item-medium">Medium / Role</span>
+            <span class="item-year mono-label">2024</span>
+            <span class="item-toggle" aria-hidden="true">+</span>
+          </button>
+
+          <div class="catalog-drawer" hidden>
+            <div class="drawer-inner">
+              <div class="drawer-visual" style="--swatch: var(--stone-warm);">
+                <span class="mono-label">PLATE IV — [16:10 ASPECT]</span>
+              </div>
+              <div class="drawer-details">
+                <p>
+                  Objective description of Project Four. Ideal for older archival work,
+                  research papers, or commissioned pieces.
+                </p>
+                <div class="drawer-links">
+                  <a href="#" target="_blank" rel="noopener">Archive Record ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 03: Notes / Exhibitions / Log -->
+    <section id="notes" class="gallery-section">
+      <div class="section-marker">
+        <span class="mono-label">03</span>
+        <h2 class="section-title">Notes &amp; Index</h2>
+      </div>
+
+      <ul class="notes-list">
+        <li>
+          <span class="mono-label">2026.10</span>
+          <span class="note-entry">Essay or Talk Title — Venue / Publication</span>
+        </li>
+        <li>
+          <span class="mono-label">2026.04</span>
+          <span class="note-entry">Exhibition or Release — City / Platform</span>
+        </li>
+        <li>
+          <span class="mono-label">2025.11</span>
+          <span class="note-entry">Research Monograph — Independent Press</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Section 04: Colophon & Contact -->
+  <footer id="contact" class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <span class="mono-label">04 / CORRESPONDENCE</span>
+        <a href="mailto:john.doe@example.com" class="email-link">john.doe@example.com</a>
+      </div>
+
+      <div class="social-links">
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="#" target="_blank" rel="noopener">Are.na ↗</a>
+        <a href="#" target="_blank" rel="noopener">Read.cv ↗</a>
+      </div>
+    </div>
+
+    <div class="colophon">
+      <span class="mono-label">© 2026 JOHN DOE</span>
+      <span class="mono-label">TYPESET IN CORMORANT &amp; NOTO SERIF TC</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
