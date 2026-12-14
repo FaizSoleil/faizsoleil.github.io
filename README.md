@@ -1,1 +1,1 @@
-# FaizSoleil.github.io
+It's a nifty feature, isn't it? I wonder how heavy it is for Microsoft to host it. Well, it's not like everyone's using it. I see more vercel and xyz used for portofolios. Is the traffic better with them? Who knows. I surely don't.
