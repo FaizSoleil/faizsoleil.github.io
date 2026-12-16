@@ -2,13 +2,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initCatalogDrawers();
   initScrollReveal();
   initGalleryClock();
+  initThemeToggle();
 });
 
-/**
- * 1. Expandable Exhibition Plates in Selected Works
- * Clicking a project row opens its visual plate and description while
- * smoothly closing other open rows to preserve white space.
- */
 function initCatalogDrawers() {
   const triggers = document.querySelectorAll('.catalog-trigger');
 
@@ -32,10 +28,6 @@ function initCatalogDrawers() {
   });
 }
 
-/**
- * 2. Subtle Gallery Entrance Reveal
- * Uses IntersectionObserver to gently fade sections in as the visitor scrolls.
- */
 function initScrollReveal() {
   const targets = document.querySelectorAll(
     '.hero-centerpiece, .gallery-section, .site-footer'
@@ -58,9 +50,6 @@ function initScrollReveal() {
   targets.forEach((el) => observer.observe(el));
 }
 
-/**
- * 3. Live Archival Timestamp in Hero Header
- */
 function initGalleryClock() {
   const clockEl = document.getElementById('local-time');
   if (!clockEl) return;
@@ -72,4 +61,24 @@ function initGalleryClock() {
 
   updateTime();
   setInterval(updateTime, 1000);
+}
+
+function initThemeToggle() {
+  const toggle = document.querySelector('[aria-label="Home"]');
+  if (!toggle) return;
+
+  const root = document.documentElement;
+
+  const applyTheme = (theme) => {
+    root.dataset.theme = theme;
+    toggle.textContent = theme === 'dark' ? '☾' : '☀︎';
+    try { localStorage.setItem('theme', theme); } catch (e) {}
+  };
+
+  toggle.textContent = root.dataset.theme === 'dark' ? '☾' : '☀︎';
+
+  toggle.addEventListener('click', (e) => {
+    e.preventDefault();
+    applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+  });
 }
