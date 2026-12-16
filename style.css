@@ -177,10 +177,6 @@ a:hover {
   display: block;
 }
 
-.epigraph-line:nth-child(2) {
-  padding-left: clamp(0rem, 6vw, 5.5rem);
-  margin-top: 0.35em;
-}
 
 .epigraph em {
   font-style: normal;
@@ -518,10 +514,6 @@ a:hover {
   .site-nav a {
     font-size: 0.65rem;
     letter-spacing: 0.08em;
-  }
-
-  .epigraph-line:nth-child(2) {
-    padding-left: 0;
   }
 
   .notes-list li {

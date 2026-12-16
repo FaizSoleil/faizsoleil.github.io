@@ -71,11 +71,8 @@ function initThemeToggle() {
 
   const applyTheme = (theme) => {
     root.dataset.theme = theme;
-    toggle.textContent = theme === 'dark' ? '☾' : '☀︎';
     try { localStorage.setItem('theme', theme); } catch (e) {}
   };
-
-  toggle.textContent = root.dataset.theme === 'dark' ? '☾' : '☀︎';
 
   toggle.addEventListener('click', (e) => {
     e.preventDefault();
